@@ -1,0 +1,34 @@
+VINYL RECORD SHOP — BUSINESS OVERVIEW
+
+Status: Proposal for discussion; this does not describe a completed application.
+
+Goal
+A small, responsive vinyl record shop in Polish and English, with user
+accounts and online payments. Selling records listed by users is also under
+consideration.
+
+Functional scope
+- Shop: new and featured records, catalog, filters, search by artist, album,
+  genre, and label, product pages, cart, and checkout.
+- Account: registration, sign-in, password reset, personal details and
+  addresses, order history, saved records, and management of the user's own
+  listings.
+- Listings: photos, artist, title, record and sleeve condition, price, editing,
+  removal, and sales status. An administrator can approve listings.
+- Administration: users, records and categories, orders, complaints and
+  returns, moderation, sales statistics, and translations.
+
+A record listing should include record and sleeve condition (e.g. Mint,
+Near Mint, Very Good Plus), year, label, catalog number, country of release,
+edition or reissue, genre, and availability. A unique copy must not be sold
+to two customers.
+
+Decisions required before designing orders and payments
+- Sales model: owner-only shop, user marketplace, or a hybrid?
+- Who receives payments: the shop owner, the seller directly, or someone
+  determined by who listed the record?
+
+The answers affect payouts, each party's responsibilities, the data model, and
+the choice of payment integration. Marketplace features are a proposal, not
+an approved business model. Delivery, returns, complaints, moderation, and
+legal requirements must also be agreed before implementation.
