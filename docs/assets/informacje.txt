@@ -1,6 +1,0 @@
-MATERIAŁY DO DOKUMENTACJI
-
-W tym katalogu można przechowywać materiały używane w dokumentacji,
-np. diagramy architektury i makiety. Opis założeń znajduje się w katalogach
-docs/business i docs/technical. Nie umieszczaj tutaj danych klientów,
-sekretów ani materiałów bez prawa do ich wykorzystania.

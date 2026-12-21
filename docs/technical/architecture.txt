@@ -1,0 +1,43 @@
+VINYL RECORD SHOP — TECHNICAL PROPOSAL
+
+Status: Proposal to evaluate; these technologies and integrations have not
+been implemented.
+
+Architecture
+Start with a modular monolith: one application and one database, with
+logically separated catalog, account, listings, cart, orders, payments, and
+administration modules. This avoids prematurely splitting the system into
+microservices.
+
+Proposed stack
+- Next.js, React, and TypeScript: interface, SEO-friendly rendering, and API.
+- Tailwind CSS and shadcn/ui: responsive interface for mobile, tablet, and
+  desktop.
+- PostgreSQL and Prisma: user, record, order, and payment data.
+- Auth.js: authentication.
+- next-intl: Polish and English language support.
+- Przelewy24: payments; Stripe and PayU are alternatives to evaluate.
+- Cloudinary: images; S3 is an alternative to evaluate.
+- Vercel: hosting; Resend: email.
+
+The payment provider and payout flow depend on the approved sales model and
+who receives the funds. Verify support for the required payment methods,
+including BLIK, cards, and instant bank transfers, as well as seller payouts.
+
+Internationalization
+Plan for interface translations in messages/pl.json and messages/en.json,
+Polish and English URLs, product descriptions, and SEO metadata. Example URLs
+that require routing configuration:
+  /pl/sklep
+  /pl/plyta/dark-side-of-the-moon
+  /en/shop
+  /en/record/dark-side-of-the-moon
+
+Selling unique copies
+Reserve a copy during payment and update its availability atomically in the
+database, so concurrent orders cannot sell the same record. The design must
+specify reservation expiry and release, handling of failed and delayed
+payments, and safe retries of payment-provider confirmations.
+
+Design the detailed data model and payment flow after making the decisions
+listed in the business documentation.

@@ -1,6 +1,6 @@
 # winylmojapasja
 
-Dokumentacja:
-- [Założenia biznesowe](docs/business/zalozenia.txt)
-- [Propozycja techniczna](docs/technical/architektura.txt)
-- [Materiały do dokumentacji](docs/assets/informacje.txt)
+Documentation:
+- [Business overview](docs/business/overview.txt)
+- [Technical proposal](docs/technical/architecture.txt)
+- [Documentation assets](docs/assets/README.txt)
