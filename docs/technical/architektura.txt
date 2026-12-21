@@ -1,0 +1,42 @@
+SKLEP Z WINYLAMI — PROPOZYCJA TECHNICZNA
+
+Status: plan do weryfikacji; technologie i integracje nie są jeszcze wdrożone.
+
+Architektura
+Na początek modularny monolit: jeden projekt i jedna baza, z wydzielonymi
+logicznie modułami katalogu, kont, ogłoszeń, koszyka, zamówień, płatności
+i administracji. Unika to przedwczesnego podziału na mikroserwisy.
+
+Proponowany zestaw
+- Next.js, React i TypeScript: interfejs, renderowanie dla SEO oraz API.
+- Tailwind CSS i shadcn/ui: responsywny interfejs na telefon, tablet i desktop.
+- PostgreSQL i Prisma: dane użytkowników, płyt, zamówień i płatności.
+- Auth.js: uwierzytelnianie.
+- next-intl: języki polski i angielski.
+- Przelewy24: płatności; Stripe i PayU to alternatywy do oceny.
+- Cloudinary: zdjęcia; S3 to alternatywa do oceny.
+- Vercel: hosting; Resend: wiadomości e-mail.
+
+Dobór dostawcy płatności i sposób rozliczeń zależą od zatwierdzonego modelu
+sprzedaży i tego, kto otrzymuje środki. Należy sprawdzić dostępność wymaganych
+metod płatności, w tym BLIK, kart i szybkich przelewów, oraz możliwości
+rozliczeń ze sprzedającymi.
+
+Wielojęzyczność
+Przewidzieć tłumaczenia interfejsu w messages/pl.json i messages/en.json,
+polskie i angielskie adresy, opisy produktów i metadane SEO. Przykładowe
+adresy, wymagające konfiguracji routingu:
+  /pl/sklep
+  /pl/plyta/dark-side-of-the-moon
+  /en/shop
+  /en/record/dark-side-of-the-moon
+
+Sprzedaż unikalnych egzemplarzy
+Rezerwację egzemplarza na czas płatności i zmianę jego dostępności należy
+realizować atomowo w bazie, aby równoczesne zamówienia nie sprzedały tej
+samej płyty. Projekt musi określić czas wygaśnięcia i zwalnianie rezerwacji,
+obsługę nieudanych i opóźnionych płatności oraz bezpieczne ponawianie
+potwierdzeń od operatora.
+
+Szczegółowy model danych i przepływ płatności należy opracować po podjęciu
+decyzji wymienionych w dokumentacji biznesowej.
